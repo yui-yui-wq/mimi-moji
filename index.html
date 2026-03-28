@@ -6,6 +6,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>みみもじ</title>
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="apple-touch-icon" id="apple-touch-icon" href="icon.svg">
 <style>
   *, *::before, *::after {
     margin: 0;
@@ -613,6 +615,22 @@
   </div>
 </div>
 
+<script>
+// apple-touch-icon 用: SVGをPNGに変換して設定
+(function () {
+  var link = document.getElementById('apple-touch-icon');
+  if (!link) return;
+  var img = new Image();
+  img.onload = function () {
+    var c = document.createElement('canvas');
+    c.width = 180; c.height = 180;
+    var ctx = c.getContext('2d');
+    ctx.drawImage(img, 0, 0, 180, 180);
+    try { link.href = c.toDataURL('image/png'); } catch (_) {}
+  };
+  img.src = 'icon.svg';
+})();
+</script>
 <script>
 (function () {
   'use strict';
