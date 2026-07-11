@@ -151,6 +151,12 @@
     color: #333;
   }
 
+  .btn-edit-delete {
+    background: #fee2e2;
+    color: #dc2626;
+    margin-right: auto;
+  }
+
   /* --- ガイドメッセージ --- */
   #guide {
     text-align: center;
@@ -722,6 +728,12 @@
     btnCancel.className = 'btn-edit-cancel';
     btnCancel.textContent = '戻す';
 
+    var btnDelete = document.createElement('button');
+    btnDelete.type = 'button';
+    btnDelete.className = 'btn-edit-delete';
+    btnDelete.textContent = '削除';
+
+    actions.appendChild(btnDelete);
     actions.appendChild(btnCancel);
     actions.appendChild(btnSave);
     lineEl.appendChild(actions);
@@ -741,6 +753,19 @@
       e.stopPropagation();
       finishEdit(lineEl, originalText);
     });
+
+    btnDelete.addEventListener('click', function (e) {
+      e.stopPropagation();
+      deleteLine(lineEl);
+    });
+  }
+
+  function deleteLine(lineEl) {
+    lineEl.remove();
+    editingLine = null;
+    if (!textContainer.querySelector('.line') && !isListening) {
+      guide.classList.remove('hidden');
+    }
   }
 
   function finishEdit(lineEl, text) {
