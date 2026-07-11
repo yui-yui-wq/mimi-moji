@@ -69,7 +69,6 @@
     overflow-wrap: break-word;
     padding: 8px 6px;
     border-bottom: 1px solid #eee;
-    animation: fadeIn 0.3s ease-in;
     cursor: pointer;
     -webkit-user-select: none;
     user-select: none;
@@ -100,7 +99,6 @@
     border: 2px solid #f59e0b;
     border-radius: 0;
     padding: 8px 6px;
-    animation: none;
   }
 
   .line-editing:active {
@@ -151,11 +149,6 @@
   .btn-edit-cancel {
     background: #e5e7eb;
     color: #333;
-  }
-
-  @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(8px); }
-    to   { opacity: 1; transform: translateY(0); }
   }
 
   /* --- ガイドメッセージ --- */
@@ -1063,7 +1056,7 @@
       try {
         recognition.start();
       } catch (_) {}
-    }, 300);
+    }, 50);
   }
 
   function onEnd() {
@@ -1126,10 +1119,7 @@
   }
 
   function scrollToBottom() {
-    var last = textContainer.lastElementChild;
-    if (last) {
-      last.scrollIntoView({ behavior: 'smooth', block: 'end' });
-    }
+    displayArea.scrollTop = displayArea.scrollHeight;
   }
 
   function clearText() {
