@@ -515,6 +515,9 @@
     #app[data-size="large"]  { --font-main: clamp(32px, 10vw, 48px); }
     #app[data-size="xlarge"] { --font-main: clamp(40px, 14vw, 64px); }
     :root { --font-guide: clamp(18px, 5vw, 26px); --font-btn: clamp(14px, 4vw, 20px); }
+    #controls { gap: 4px; padding-left: 4px; padding-right: 4px; }
+    #controls button { padding: 12px 4px; white-space: nowrap; }
+    .size-group button { padding: 12px 7px; }
   }
 
   /* ==========================
@@ -567,7 +570,7 @@
 
   <div id="controls">
     <button id="btn-mic" type="button">マイク開始</button>
-    <button id="btn-clear" type="button">消去</button>
+    <button id="btn-clear" type="button">全部消す</button>
     <div class="size-group">
       <button type="button" data-size="small">小</button>
       <button type="button" data-size="medium" class="size-active">中</button>
